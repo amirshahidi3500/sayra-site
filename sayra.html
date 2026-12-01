@@ -11,6 +11,7 @@
 <meta property="og:title" content="سایرا | مینی بویه مخابراتی هوشمند">
 <meta property="og:description" content="ردیابی لحظه‌ای و پایش دریا با بویه و اپلیکیشن سایرا.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"سایرا","alternateName":["SAYRA","Sayra","Saira"],"description":"مینی بویه مخابراتی هوشمند برای پایش دریا"}</script>
+<script>document.documentElement.className+=" js"</script>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#030b14;--bg2:#06182a;--card:rgba(255,255,255,.05);--line:rgba(120,200,255,.16);--tx:#e8f4ff;--mu:#8fa9bf;--a:#18e0c8;--b:#2f8bff;--o:#ff7a3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -77,7 +78,7 @@ footer{background:#02070d;border-top:1px solid var(--line);padding:70px 5vw 30px
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;max-width:1150px;margin:auto}
 footer h4{margin-bottom:12px;color:var(--a)}footer p,footer a{color:var(--mu);font-size:14px;display:block}footer a:hover{color:var(--a)}
 .copy{text-align:center;color:var(--mu);font-size:12px;margin-top:50px}
-.rv{opacity:0;transform:translateY(50px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(50px);transition:1s cubic-bezier(.2,.8,.2,1)}.js .rv.on{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 @media(max-width:800px){nav ul{display:none}.split{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .act{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
@@ -257,8 +258,14 @@ draw();
 // parallax
 addEventListener('scroll',function(){var y=scrollY;var h=document.querySelector('.hc');if(h&&y<innerHeight){h.style.transform='translateY('+y*.25+'px)';h.style.opacity=1-y/(innerHeight*.9)}});
 // reveal + counters
-var io=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');en.target.querySelectorAll&&en.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(en.target)}})},{threshold:.15});
-document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*.1+'s';io.observe(el)});
+function reveal(el){if(el.classList.contains('on'))return;el.classList.add('on');el.querySelectorAll&&el.querySelectorAll('[data-n]').forEach(count);if(window.io)io.unobserve(el)}
+var rvs=[].slice.call(document.querySelectorAll('.rv'));
+rvs.forEach(function(el,i){el.style.transitionDelay=(i%4)*.1+'s'});
+if('IntersectionObserver' in window){window.io=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)reveal(en.target)})},{threshold:0,rootMargin:'0px 0px -5% 0px'});rvs.forEach(function(el){io.observe(el)})}
+// fallback: works even if IntersectionObserver misbehaves (in-app browsers, fast/jump scroll)
+function chk(){rvs.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*0.98)reveal(el)})}
+addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);addEventListener('load',chk);chk();
+setTimeout(function(){rvs.forEach(reveal)},4000); // safety net: never leave the page black
 function count(el){var n=+el.dataset.n,v=0,s=n/50;var f=setInterval(function(){v+=s;if(v>=n){v=n;clearInterval(f)}el.textContent=Math.round(v)},30)}
 // card glow follows cursor
 document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
