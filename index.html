@@ -1,4 +1,723 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=sayra.html">
-<a href="sayra.html">ورود به سایت سایرا</a>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>سایرا | SAYRA – مینی بویه مخابراتی هوشمند</title>
+  <meta name="description" content="سایرا (SAYRA): مینی بویه مخابراتی هوشمند برای ردیابی لحظه‌ای موقعیت و پایش داده‌های دریا، همراه با اپلیکیشن اندروید (sayra-app-2.6)، نسخه آیفون (rayka-dashboard PWA) و نسخه ویندوز (sayra-windows-pwa).">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="سایرا | مینی بویه مخابراتی هوشمند">
+  <meta property="og:description" content="ردیابی لحظه‌ای و پایش دریا با بویه و سامانه‌های اندروید، آیفون و ویندوز سایرا.">
+  <link rel="icon" href="assets/sayra-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/sayra-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"سایرا","alternateName":["SAYRA","Sayra","Saira"],"description":"مینی بویه مخابراتی هوشمند برای پایش دریا","url":"https://amirshahidi3500.github.io/sayra-site/"}</script>
+  <script>document.documentElement.className+=" js"</script>
+  <link rel="stylesheet" href="assets/site.css?v=2.0">
+</head>
+<body>
+
+  <!-- ================= OBSERVATORY NAVIGATION HUD ================= -->
+  <div class="hud-nav-wrap">
+    <nav class="hud-nav" aria-label="ناوبری اصلی">
+      <a class="logo" href="#hero">
+        <span class="logo-mark" aria-hidden="true"><i class="logo-ping"></i></span>
+        <span>SAYRA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">قابلیت‌ها</a></li>
+        <li><a href="#how">عملکرد</a></li>
+        <li><a href="#app">دانلود برنامه‌ها</a></li>
+        <li><a href="#gallery">نمونه‌ها</a></li>
+        <li><a href="#specs">مشخصات</a></li>
+        <li><a href="#buy">خرید</a></li>
+        <li><a href="#team">تیم سازنده</a></li>
+        <li><a href="#contact">تماس</a></li>
+      </ul>
+      <div class="hud-actions">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="تغییر تم"></button>
+        <a class="btn btn-pri btn-sm hud-buy-cta" href="#buy">خرید بویه</a>
+        <button type="button" class="icon-btn nav-menu-btn" id="mobMenuBtn" aria-label="منو">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="hud-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+    </nav>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+    <div class="gl mob-drawer-card">
+      <a href="#features">قابلیت‌ها</a>
+      <a href="#how">چطور کار می‌کند؟</a>
+      <a href="#app">دانلود اندروید، آیفون و ویندوز</a>
+      <a href="#gallery">نمونه‌های جهانی</a>
+      <a href="#specs">مشخصات فنی بویه</a>
+      <a href="#buy">خرید بویه</a>
+      <a href="#team">اعضای گروه (تیم سازنده)</a>
+      <a href="#contact">تماس و پشتیبانی</a>
+    </div>
+  </div>
+
+  <!-- ================= HERO OBSERVATORY STAGE ================= -->
+  <header id="hero" class="hero">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><i class="live-dot"></i> سامانه پایش لحظه‌ای دریا · SAYRA Telemetry</span>
+        <h1>سایرا؛ مینی بویه مخابراتی <span class="hl-grad">هوشمند برای دریا</span></h1>
+        <p class="hero-lead">ردیابی لحظه‌ای، پایش آب‌وهوا و پیش‌بینی اوضاع جوی با دقت بالا؛ همه‌چیز از هر نقطه دریا روی گوشی شما.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-pri" href="#app">دانلود و ورود به برنامه</a>
+          <a class="btn btn-ghost" href="#buy">خرید بویه</a>
+        </div>
+
+        <!-- Real-time Marine Instrumentation Bar -->
+        <div class="hero-telemetry-bar" aria-label="شبیه‌ساز داده لحظه‌ای بویه">
+          <div class="ht-cell">
+            <small>تغذیه پک ۲ سلولی</small>
+            <b class="c-gr mono" id="tkBat">7.52 V (76%)</b>
+          </div>
+          <div class="ht-cell">
+            <small>مختصات زنده GPS</small>
+            <b class="c-aq mono" id="tkLatLon">28.9712° N, 50.8361° E</b>
+          </div>
+          <div class="ht-cell">
+            <small>پیوند GSM / GNSS</small>
+            <b class="c-am mono" id="tkSig">9 SAT · RSSI -71</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Oceanographic Buoy Cross-Section -->
+      <div class="vessel-stage" id="vesselStage">
+        <div class="vessel-top">
+          <span class="vessel-pill">● مقطع مهندسی تعاملی بویه</span>
+          <span class="mono" style="font-size:11px">IP68 · MPU-9250 · 2S Li-ion</span>
+        </div>
+        <div class="vessel-svg-wrap">
+          <svg class="vessel-svg" viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمودار تعاملی اجزای بویه سایرا">
+            <defs>
+              <linearGradient id="hullAm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset=".55" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+              <linearGradient id="domeWh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f9ff"/><stop offset="1" stop-color="#8bbad8"/></linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2be0cb" stop-opacity=".22"/><stop offset="1" stop-color="#04192b" stop-opacity=".68"/></linearGradient>
+              <radialGradient id="beaconGlow"><stop offset="0" stop-color="#2be0cb" stop-opacity=".85"/><stop offset="1" stop-color="#2be0cb" stop-opacity="0"/></radialGradient>
+            </defs>
+
+            <!-- Water Surface Layer -->
+            <path d="M0 165 Q90 153 180 165 T360 165 L360 280 L0 280 Z" fill="url(#waterGrad)"/>
+            <path d="M0 165 Q90 153 180 165 T360 165" stroke="#2be0cb" stroke-width="1.6" stroke-opacity=".65" fill="none"/>
+            <path d="M180 228 L180 276" stroke="#648399" stroke-width="2" stroke-dasharray="4 4"/>
+
+            <!-- Floating Solar Telemetry Buoy -->
+            <g class="buoy-hull" id="buoyHull">
+              <circle class="rf-ring" cx="180" cy="40" r="22" fill="none" stroke="#2be0cb" stroke-width="1.4" opacity=".6"/>
+              <circle class="rf-ring r2" cx="180" cy="40" r="22" fill="none" stroke="#52afff" stroke-width="1.2" opacity=".5"/>
+              <circle cx="180" cy="40" r="32" fill="url(#beaconGlow)"/>
+
+              <!-- Antenna Mast & LED Beacon -->
+              <rect x="176" y="42" width="8" height="44" rx="4" fill="#d7ebf7"/>
+              <circle cx="180" cy="40" r="7.5" fill="#2be0cb"/>
+              <path d="M180 62 Q212 50 218 28" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Upper Dome & Solar Panels -->
+              <path d="M118 148 A62 48 0 0 1 242 148 Z" fill="url(#domeWh)"/>
+              <polygon points="146,112 174,105 174,143 136,143" fill="#0d283f" stroke="#2be0cb" stroke-width="1"/>
+              <polygon points="186,105 214,112 224,143 186,143" fill="#0d283f" stroke="#2be0cb" stroke-width="1"/>
+              <path d="M148 124 H172 M152 134 H172 M188 124 H212 M188 134 H208" stroke="#52afff" stroke-width=".9" stroke-opacity=".7"/>
+
+              <!-- Amber Collared Float & Lower Keel -->
+              <rect x="108" y="146" width="144" height="22" rx="11" fill="url(#hullAm)"/>
+              <path d="M120 168 H240 L224 214 Q180 232 136 214 Z" fill="url(#hullAm)"/>
+              <text x="180" y="195" text-anchor="middle" fill="#031420" font-size="15" font-weight="900" letter-spacing="2.8">SAYRA</text>
+              <rect x="173" y="217" width="14" height="24" rx="6" fill="#4b6476"/>
+
+              <!-- Interactive Hotspot Pins -->
+              <g class="hs-pin active" data-part="gps"><circle cx="180" cy="40" r="10" fill="#2be0cb" fill-opacity=".22" stroke="#2be0cb" stroke-width="1.6"/></g>
+              <g class="hs-pin" data-part="gsm"><circle cx="218" cy="28" r="9" fill="#52afff" fill-opacity=".22" stroke="#52afff" stroke-width="1.6"/></g>
+              <g class="hs-pin" data-part="solar"><circle cx="156" cy="126" r="10" fill="#f59e0b" fill-opacity=".25" stroke="#f59e0b" stroke-width="1.6"/></g>
+              <g class="hs-pin" data-part="mpu"><circle cx="204" cy="126" r="10" fill="#2be0cb" fill-opacity=".25" stroke="#2be0cb" stroke-width="1.6"/></g>
+              <g class="hs-pin" data-part="ip68"><circle cx="180" cy="186" r="11" fill="#34d399" fill-opacity=".22" stroke="#34d399" stroke-width="1.6"/></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="vessel-readout">
+          <strong id="vesselReadTitle">موقعیت‌یاب دقیق GPS</strong>
+          <span id="vesselReadDesc">ثبت مختصات با دقت ۲ تا ۵ متر، سرعت رانش و تعداد ماهواره‌ها</span>
+        </div>
+        <div class="hs-pills" role="tablist" aria-label="انتخاب زیرسیستم بویه">
+          <button type="button" class="active" data-part="gps">GPS ±2–5m</button>
+          <button type="button" data-part="solar">پنل خورشیدی و باتری</button>
+          <button type="button" data-part="gsm">GSM / وای‌فای</button>
+          <button type="button" data-part="mpu">افق MPU-9250</button>
+          <button type="button" data-part="ip68">بدنه IP68</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= INSTRUMENTATION METRICS STRIP ================= -->
+  <section class="obs-stats" aria-label="شاخص‌های کلیدی سامانه">
+    <div class="wrap obs-grid">
+      <div class="obs-cell rv">
+        <div class="obs-ring"><b data-n="14">0</b></div>
+        <div class="obs-txt">
+          <small class="mono">SYS-01 · ENDURANCE</small>
+          <span>روز عمر باتری در حالت فعال</span>
+        </div>
+      </div>
+      <div class="obs-cell rv">
+        <div class="obs-ring"><b data-n="3">0</b></div>
+        <div class="obs-txt">
+          <small class="mono">SYS-02 · LATENCY</small>
+          <span>ثانیه سریع‌ترین ارسال</span>
+        </div>
+      </div>
+      <div class="obs-cell rv">
+        <div class="obs-ring"><b data-n="99">0</b></div>
+        <div class="obs-txt">
+          <small class="mono">SYS-03 · RELIABILITY</small>
+          <span>درصد پایداری ارسال داده</span>
+        </div>
+      </div>
+      <div class="obs-cell rv">
+        <div class="obs-ring"><b data-n="24">0</b></div>
+        <div class="obs-txt">
+          <small class="mono">SYS-04 · CONTINUITY</small>
+          <span>ساعت پایش بی‌وقفه</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES BENTO MATRIX ================= -->
+  <section id="features" class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-kicker"><i class="dot"></i> قابلیت‌های کلیدی سخت‌افزار و نرم‌افزار</span>
+        <h2>چرا سایرا؟</h2>
+        <p>طراحی‌شده برای شرایط سخت دریایی با ارتباط پایدار و مصرف بسیار کم.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- 1. Live GPS -->
+        <article class="gl f-card span-6 rv" style="--c:var(--aq)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            </div>
+            <span class="f-code mono">GNSS · ACTIVE TRACK</span>
+          </div>
+          <h3>ردیابی لحظه‌ای</h3>
+          <p>مختصات دقیق GPS با ارسال آنی و ثبت زمان دقیق هر پیام.</p>
+          <div class="f-viz">
+            <span>قفل ماهواره و مسیریابی جاده‌ای تا نزدیک‌ترین ساحل</span>
+            <div class="radar-sweep" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <!-- 2. GSM SMS Telemetry -->
+        <article class="gl f-card span-6 rv" style="--c:var(--bl)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9c3.9 3.9 3.9 10.3 0 14.2"/></svg>
+            </div>
+            <span class="f-code mono">GSM · MULTI-SIM</span>
+          </div>
+          <h3>مخابره با پیامک</h3>
+          <p>ارسال داده از طریق شبکه GSM با سیم‌کارت، بدون نیاز به زیرساخت اضافه.</p>
+          <div class="f-viz">
+            <span>کانال دوطرفه پیامک + پشتیبانی گوشی گیرنده و هات‌اسپات</span>
+            <div class="sig-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </article>
+
+        <!-- 3. Solar + Battery -->
+        <article class="gl f-card span-3 rv" style="--c:var(--gr)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M11 9.5 9 12h4l-2 2.5"/></svg>
+            </div>
+            <span class="f-code mono">6.0–8.0V</span>
+          </div>
+          <h3>باتری و پنل خورشیدی</h3>
+          <p>مصرف بهینه و شارژ خورشیدی برای ماه‌ها کار مداوم.</p>
+        </article>
+
+        <!-- 4. Waterproof IP68 -->
+        <article class="gl f-card span-3 rv" style="--c:var(--bl)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 4 5v6c0 5.5 3.4 10.4 8 11.9 4.6-1.5 8-6.4 8-11.9V5l-8-3Z"/><path d="M8.5 13c1.5-1.2 2.5-1.2 3.5 0s2 1.2 3.5 0"/></svg>
+            </div>
+            <span class="f-code mono">IP68 · UV</span>
+          </div>
+          <h3>بدنه ضدآب و ضدشوری</h3>
+          <p>ساخته‌شده از مواد مقاوم در برابر امواج، نمک و UV.</p>
+        </article>
+
+        <!-- 5. Cloud & Offline Queue -->
+        <article class="gl f-card span-3 rv" style="--c:var(--aq)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19H9a6 6 0 1 1 1.4-11.8A4.5 4.5 0 0 1 19 10.5a3.5 3.5 0 0 1-1.5 8.5Z"/></svg>
+            </div>
+            <span class="f-code mono">CLOUD + SYNC</span>
+          </div>
+          <h3>ذخیره ابری و آفلاین</h3>
+          <p>در قطعی اینترنت داده‌ها صف می‌شوند و پس از اتصال همگام می‌شوند.</p>
+        </article>
+
+        <!-- 6. Smart Alerts -->
+        <article class="gl f-card span-3 rv" style="--c:var(--am)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <span class="f-code mono">20s ALERT</span>
+          </div>
+          <h3>هشدار هوشمند</h3>
+          <p>اعلان خروج از محدوده، افت باتری و قطع ارتباط.</p>
+        </article>
+
+        <!-- 7. High Accuracy & IMU -->
+        <article class="gl f-card span-6 rv" style="--c:var(--am)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
+            </div>
+            <span class="f-code mono">MPU-9250 + ENV</span>
+          </div>
+          <h3>دقت بالا</h3>
+          <p>کاوش دریا، بررسی آب‌وهوا و پیش‌بینی اوضاع جوی با داده‌های دقیق.</p>
+        </article>
+
+        <!-- 8. Persian Multi-Platform App -->
+        <article class="gl f-card span-6 rv" style="--c:var(--aq)">
+          <div class="f-top">
+            <div class="f-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="13" height="16" rx="2"/><rect x="14" y="8" width="7" height="12" rx="1.5" fill="var(--bg2)"/></svg>
+            </div>
+            <span class="f-code mono">ANDROID · iOS · WIN</span>
+          </div>
+          <h3>اپ فارسی و ساده</h3>
+          <p>نمایش لحظه‌ای روی اندروید، آیفون و ویندوز با نسخه PWA بدون نیاز به فروشگاه.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS (SIGNAL PIPELINE) ================= -->
+  <section id="how" class="sec alt">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-kicker"><i class="dot"></i> چرخه مخابره و پردازش داده</span>
+        <h2>چطور کار می‌کند؟</h2>
+        <p>از دریا تا گوشی و رایانهٔ شما در چهار گام (روی هر مرحله کلیک کنید)</p>
+      </div>
+
+      <div class="pipe-track" id="pipeTrack">
+        <div class="gl pipe-step active rv">
+          <div class="pipe-num">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg>
+          </div>
+          <h3>۱. اندازه‌گیری</h3>
+          <p>سنسورها داده‌ها را جمع می‌کنند</p>
+        </div>
+        <div class="gl pipe-step rv">
+          <div class="pipe-num">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h.01"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 14 0"/></svg>
+          </div>
+          <h3>۲. ارسال</h3>
+          <p>داده با پیامک مخابره می‌شود</p>
+        </div>
+        <div class="gl pipe-step rv">
+          <div class="pipe-num">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+          </div>
+          <h3>۳. پردازش</h3>
+          <p>سرور داده را تحلیل و ذخیره می‌کند</p>
+        </div>
+        <div class="gl pipe-step rv">
+          <div class="pipe-num">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <h3>۴. نمایش</h3>
+          <p>نتیجه روی اپلیکیشن شما</p>
+        </div>
+      </div>
+
+      <div class="pipe-packet rv">
+        <span id="pipeLbl" style="font-weight:700">گام ۱ · جمع‌آوری داده توسط سنسورها:</span>
+        <code id="pipeCode">SENS → V=7.52V | LAT=28.9712 LON=50.8361 | TI=31.4°C | R=-4.2° P=+2.8°</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REAL 3-PLATFORM DOWNLOAD & LAUNCH HUB (#app) ================= -->
+  <section id="app" class="sec">
+    <div class="wrap app-split">
+      <div>
+        <div class="app-head-inline rv">
+          <span class="sec-kicker"><i class="dot"></i> مرکز دانلود و اجرای واقعی سامانه‌ها</span>
+          <h2>اپلیکیشن و وب‌اپ‌های سایرا</h2>
+          <p>متصل مستقیم به پروژه‌های رسمی <span class="mono">sayra-app-2.6</span>، <span class="mono">rayka-dashboard</span> و <span class="mono">sayra-windows-pwa</span></p>
+        </div>
+
+        <ul class="app-bullets rv">
+          <li><i>✓</i> نقشه زنده و تاریخچه مسیر بویه‌ها</li>
+          <li><i>✓</i> مدیریت چند بویه و چند سیم‌کارت</li>
+          <li><i>✓</i> ارسال فرمان به بویه از طریق اپ</li>
+          <li><i>✓</i> اعلان‌های لحظه‌ای و خروجی اکسل</li>
+          <li><i>✓</i> کار خودکار در حالت آنلاین و آفلاین</li>
+          <li><i>✓</i> افق مصنوعی زنده (MPU-9250)</li>
+        </ul>
+
+        <div class="dl-cards" id="dlg">
+          <!-- 1. Android APK (sayra-app-2.6) -->
+          <div class="gl dl-card featured rv" style="--c:var(--gr)">
+            <div class="dl-top">
+              <div class="dl-id">
+                <div class="dl-os-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="m8 5-1.5-2M16 5l1.5-2"/></svg>
+                </div>
+                <div>
+                  <h3>اپلیکیشن اندروید (APK)</h3>
+                  <small>دریافت و پردازش خودکار پیامک در پس‌زمینه + هشدار ۲۰ ثانیه‌ای</small>
+                </div>
+              </div>
+              <span class="dl-repo-tag mono">sayra-app-2.6</span>
+            </div>
+            <p class="dl-desc">خروجی نهایی کامپایل‌شده از پروژهٔ اندروید <b>sayra-app-2.6</b> (نسخهٔ ۵.۵ · ۹٫۱۷ مگابایت) با خواندن مستقیم پیامک‌ها، اتصال سریع هات‌اسپات بویه و هماهنگی کامل ابری.</p>
+            <div class="dl-acts">
+              <a class="btn btn-pri" id="dlAndroidBtn" href="sayra-app-2.6.apk" download="sayra-app-2.6.apk">⬇ دانلود مستقیم Sayra App 2.6 APK</a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openInstallModal('and')">راهنمای نصب اندروید</button>
+            </div>
+          </div>
+
+          <!-- 2. iPhone PWA (rayka-dashboard) -->
+          <div class="gl dl-card rv" style="--c:var(--aq)">
+            <div class="dl-top">
+              <div class="dl-id">
+                <div class="dl-os-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+                </div>
+                <div>
+                  <h3>وب‌اپلیکیشن آیفون (iPhone PWA)</h3>
+                  <small>مخصوص Safari آیفون با شورت‌کات SAYRA-SMS و گواهی .mobileconfig</small>
+                </div>
+              </div>
+              <span class="dl-repo-tag mono">rayka-dashboard</span>
+            </div>
+            <p class="dl-desc">متصل مستقیم به مخزن و سرویس زندهٔ <b>rayka-dashboard</b> روی آیفون؛ بدون نیاز به اپ‌استور، با قابلیت خواندن فایل پیامک شورت‌کات و Web Push اضطراری.</p>
+            <div class="dl-acts">
+              <a class="btn btn-pri" id="dlIosBtn" href="https://amirshahidi3500.github.io/rayka-dashboard/" target="_blank" rel="noopener">📱 ورود و نصب نسخه آیفون (PWA)</a>
+              <button type="button" class="btn btn-ghost btn-sm" id="pwab" onclick="openInstallModal('ios')">آموزش Add to Home Screen</button>
+            </div>
+          </div>
+
+          <!-- 3. Windows / Laptop PWA (sayra-windows-pwa) -->
+          <div class="gl dl-card rv" style="--c:var(--am)">
+            <div class="dl-top">
+              <div class="dl-id">
+                <div class="dl-os-badge">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                </div>
+                <div>
+                  <h3>نسخهٔ ویندوز و لپ‌تاپ (Windows PWA)</h3>
+                  <small>چیدمان ۲۴ ستونهٔ دسکتاپ + وای‌فای بویه و هات‌اسپات گوشی گیرنده</small>
+                </div>
+              </div>
+              <span class="dl-repo-tag mono">sayra-windows-pwa</span>
+            </div>
+            <p class="dl-desc">متصل مستقیم به مخزن و وب‌اپ زندهٔ <b>sayra-windows-pwa</b> برای رایانه‌های ویندوزی در Chrome یا Edge؛ همراه با تاریخچه پیامک، کلید وب‌هوک و خروجی اکسل جامع.</p>
+            <div class="dl-acts">
+              <a class="btn btn-am" id="dlWinBtn" href="https://amirshahidi3500.github.io/sayra-windows-pwa/" target="_blank" rel="noopener">💻 ورود و نصب نسخه ویندوز و لپ‌تاپ</a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openInstallModal('win')">آموزش نصب در Chrome / Edge</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Buyer Activation Gate (preserved) -->
+        <div class="gl gate-box" id="gate" hidden>
+          <p style="font-size:13px;color:var(--mu)">برای دسترسی به لینک‌های دانلود، کد اشتراک نقره‌ای یا طلایی خود را وارد کنید:</p>
+          <div class="gate-row">
+            <input id="lic" dir="ltr" placeholder="SAYRA-XXXX-XXXX" autocomplete="off">
+            <button type="button" class="btn btn-pri btn-sm" id="vb">فعال‌سازی</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="tb" style="margin-top:10px">نصب آزمایشی (۷ روزه)</button>
+        </div>
+        <div id="res" aria-live="polite"></div>
+      </div>
+
+      <!-- Interactive Multi-Device Preview Switcher -->
+      <aside class="gl preview-stage rv" aria-label="پیش‌نمایش تعاملی پلتفرم‌ها">
+        <div class="plat-tabs" id="platTabs">
+          <button type="button" class="on" data-plat="android">اندروید v5.5</button>
+          <button type="button" data-plat="iphone">آیفون PWA</button>
+          <button type="button" data-plat="windows">ویندوز PWA</button>
+        </div>
+        <div class="dev-frame phone-shell" id="devFrame">
+          <div class="dev-notch" aria-hidden="true"></div>
+          <div class="dev-win-bar">
+            <span class="mono">SAYRA Desktop PWA</span>
+            <div class="dev-win-dots"><i></i><i></i><i></i></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+            <b id="devTitle">SAYRA App 2.6 (Android v5.5)</b>
+            <span style="color:#2be0cb;font-weight:800">● LIVE</span>
+          </div>
+          <div class="dev-map" aria-hidden="true"><div class="dev-buoy-dot"></div></div>
+          <div class="dev-stat-row" id="devStatsGrid"></div>
+        </div>
+        <p class="dev-cap" id="devCap"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= SHOWCASE PARALLAX BAND ================= -->
+  <div class="band">
+    <img id="bimg" src="assets/band.jpg" alt="بویه مینی با پنل خورشیدی روی دریا">
+    <div class="band-in">
+      <h2 class="rv">الهام‌گرفته از بهترین بویه‌های دنیا</h2>
+    </div>
+  </div>
+
+  <!-- ================= GLOBAL GALLERY ================= -->
+  <section id="gallery" class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-kicker"><i class="dot"></i> رده‌های دریایی و اقیانوسی</span>
+        <h2>نمونه‌های جهانی</h2>
+        <p>از مینی بویه‌های موج‌سنج تا بویه‌های بزرگ دریایی؛ بخشی از دنیایی که سایرا در آن قدم می‌گذارد.</p>
+      </div>
+
+      <div class="gal">
+        <figure class="wide rv"><img src="assets/gal-1.jpg" alt="مینی بویه موج‌سنج با پنل خورشیدی" loading="lazy"><figcaption>مینی بویه موج‌سنج با پنل خورشیدی</figcaption></figure>
+        <figure class="rv"><img src="assets/gal-3.jpg" alt="بویه پایش با دو پنل خورشیدی" loading="lazy"><figcaption>بویه پایش با دو پنل خورشیدی</figcaption></figure>
+        <figure class="wide rv"><img src="assets/gal-2.jpg" alt="بویه‌ی مخابراتی در میدان‌های نفت و گاز" loading="lazy"><figcaption>بویه‌ی مخابراتی در میدان‌های نفت و گاز</figcaption></figure>
+        <figure class="studio rv"><img src="assets/gal-4.jpg" alt="بویه بزرگ ناوبری و پایش" loading="lazy"><figcaption>بویه بزرگ ناوبری و پایش</figcaption></figure>
+        <figure class="studio wide rv"><img src="assets/gal-5.jpg" alt="خانواده‌ی بویه‌ها از کوچک تا بزرگ" loading="lazy"><figcaption>خانواده‌ی بویه‌ها از کوچک تا بزرگ</figcaption></figure>
+        <figure class="rv"><img src="assets/gal-6.jpg" alt="انواع بویه‌ها: موج‌سنج، ناوبری و کیفیت آب" loading="lazy"><figcaption>انواع بویه‌ها: موج‌سنج، ناوبری و کیفیت آب</figcaption></figure>
+      </div>
+      <p class="gal-note">تصاویر این بخش نمونه‌های مرجع هستند و حق انتشار آن‌ها متعلق به صاحبانشان است؛ پیش از انتشار تجاری با عکس‌های خودتان جایگزین شوند.</p>
+    </div>
+  </section>
+
+  <!-- Gallery Lightbox -->
+  <div id="lb" role="dialog" aria-label="بزرگ‌نمایی تصویر"><img alt=""></div>
+
+  <!-- ================= HARDWARE SPECS & BLUEPRINT (#specs) ================= -->
+  <section id="specs" class="sec alt">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-kicker"><i class="dot"></i> شناسنامه مهندسی سخت‌افزار</span>
+        <h2>مشخصات بویه</h2>
+        <p>پارامترهای فنی و استاندارد طراحی مینی بویه مخابراتی سایرا</p>
+      </div>
+
+      <div class="specs-split">
+        <div class="gl bp-card rv">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>نقشه ابعادی بدنه</h3>
+            <span class="mono" style="font-size:11px;color:var(--mu)">SCALE 1:5 · IP68</span>
+          </div>
+          <svg class="bp-svg" viewBox="0 0 280 270" xmlns="http://www.w3.org/2000/svg" aria-label="نقشه مهندسی ابعاد بویه">
+            <!-- Height dimension line -->
+            <path d="M40 30 V240 M32 30 H48 M32 240 H48" stroke="#52afff" stroke-width="1.3"/>
+            <text x="26" y="138" text-anchor="middle" fill="#52afff" font-size="11" font-weight="700" transform="rotate(-90 26 138)">45 cm</text>
+            <!-- Diameter dimension line -->
+            <path d="M84 254 H224 M84 247 V261 M224 247 V261" stroke="#2be0cb" stroke-width="1.3"/>
+            <text x="154" y="266" text-anchor="middle" fill="#2be0cb" font-size="11" font-weight="700">Ø 25 cm</text>
+            <!-- Wireframe Blueprint Buoy -->
+            <rect x="150" y="30" width="8" height="48" rx="3" fill="none" stroke="#2be0cb" stroke-width="1.6"/>
+            <circle cx="154" cy="28" r="6" fill="#2be0cb"/>
+            <path d="M96 142 A58 50 0 0 1 212 142 Z" fill="rgba(43,224,203,.08)" stroke="#2be0cb" stroke-width="1.6"/>
+            <rect x="84" y="142" width="140" height="22" rx="10" fill="rgba(245,158,11,.15)" stroke="#f59e0b" stroke-width="1.6"/>
+            <path d="M98 164 H210 L196 218 Q154 234 112 218 Z" fill="rgba(82,175,255,.08)" stroke="#52afff" stroke-width="1.6"/>
+            <rect x="148" y="220" width="12" height="20" rx="4" fill="none" stroke="#8ca8be" stroke-width="1.5"/>
+            <text x="154" y="195" text-anchor="middle" fill="#2be0cb" font-size="12" font-weight="800" letter-spacing="2">7.2 kg</text>
+          </svg>
+          <p style="font-size:12.5px;color:var(--mu);text-align:center">پک باتری ۲ سلولی لیتیومی (6.0–8.0 V) + قطع ایمن ESP32 در افت زیر 5.8V</p>
+        </div>
+
+        <div class="gl spec-table rv">
+          <div class="spec-row"><span>ابعاد</span><b>قطر ۲۵ سانتی‌متر × ارتفاع ۴۵ سانتی‌متر</b></div>
+          <div class="spec-row"><span>وزن</span><b>۷٫۲ کیلوگرم</b></div>
+          <div class="spec-row"><span>عمر باتری</span><b>۱۴ روز در حالت فعال</b></div>
+          <div class="spec-row"><span>ارتباط</span><b>GSM / SMS (چند سیم‌کارت) + وای‌فای محلی</b></div>
+          <div class="spec-row"><span>موقعیت‌یابی</span><b>GPS با دقت ۲ تا ۵ متر</b></div>
+          <div class="spec-row"><span>تغذیه</span><b>باتری لیتیومی + پنل خورشیدی</b></div>
+          <div class="spec-row"><span>مقاومت</span><b>IP68، ضدشوری و UV</b></div>
+          <div class="spec-row"><span>سنسورها</span><b>دما، فشار، شتاب‌سنج (MPU-9250)، باتری و نشتی آب</b></div>
+          <div class="spec-row"><span>بازه ارسال</span><b>از ۳ ثانیه تا ۱ ساعت</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BUY / PACKAGES (#buy) ================= -->
+  <section id="buy" class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-kicker"><i class="dot"></i> بسته‌های عملیاتی و ناوگان</span>
+        <h2>خرید بویه</h2>
+        <p>بسته مناسب خود را انتخاب کنید</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="gl p-card rv">
+          <span class="p-tag">SILVER EDITION · 🥈</span>
+          <h3>اشتراک نقره‌ای</h3>
+          <div class="p-val">۷۰ میلیون تومان</div>
+          <ul class="p-list">
+            <li>۱ بویه سایرا</li>
+            <li>۱۲ ماه اشتراک اپلیکیشن</li>
+            <li>دانلود APK و PWA (آیفون و ویندوز)</li>
+            <li>پشتیبانی استاندارد</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">سفارش</a>
+        </div>
+
+        <div class="gl p-card hot rv">
+          <span class="p-tag">GOLD FLEET · 🥇 پیشنهادی</span>
+          <h3>اشتراک طلایی</h3>
+          <div class="p-val">۱۳۰ میلیون تومان</div>
+          <ul class="p-list">
+            <li>۳ بویه سایرا</li>
+            <li>۱۲ ماه اشتراک اپلیکیشن</li>
+            <li>ارسال فرمان و گزارش پیشرفته</li>
+            <li>پشتیبانی اولویت‌دار</li>
+          </ul>
+          <a class="btn btn-pri" href="#contact">سفارش</a>
+        </div>
+
+        <div class="gl p-card rv">
+          <span class="p-tag">ENTERPRISE FLEET</span>
+          <h3>سازمانی</h3>
+          <div class="p-val">تماس بگیرید</div>
+          <ul class="p-list">
+            <li>ناوگان دلخواه</li>
+            <li>سرور اختصاصی</li>
+            <li>پشتیبانی ۲۴ ساعته</li>
+            <li>سفارشی‌سازی سنسورها</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">مشاوره</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM / CREATORS (#team) ================= -->
+  <section id="team" class="sec alt">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-kicker"><i class="dot"></i> تیم مهندسی و توسعه</span>
+        <h2>اعضای گروه</h2>
+        <p>تیم سازنده سایرا</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="gl t-card rv">
+          <div class="t-avatar-wrap">
+            <img class="t-avatar" src="assets/team-amir.jpg" alt="سید امیر شهیدی">
+          </div>
+          <h3>سید امیر شهیدی</h3>
+          <div class="t-roles">
+            مدیر تیم<br>
+            مهندس الکترونیک<br>
+            مهندس کامپیوتر و کدنویسی
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/amirshahidi3500" target="_blank" rel="noopener">GitHub</a>
+        </article>
+
+        <article class="gl t-card rv">
+          <div class="t-avatar-wrap">
+            <img class="t-avatar" src="assets/team-amirhossein.jpg" alt="سید امیرحسین محسنی">
+          </div>
+          <h3>سید امیرحسین محسنی</h3>
+          <div class="t-roles">
+            مسئول اجرایی<br>
+            مهندس الکترونیک
+          </div>
+        </article>
+
+        <article class="gl t-card rv">
+          <div class="t-avatar-wrap">
+            <img class="t-avatar" src="assets/team-ali.jpg" alt="علی فرج‌نژاد">
+          </div>
+          <h3>علی فرج‌نژاد</h3>
+          <div class="t-roles">
+            مهندس مکانیک<br>
+            مهندس اجرا و مونتاژ
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER & CONTACT (#contact) ================= -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div>
+          <div class="logo" style="padding-inline:0;margin-bottom:10px">
+            <span class="logo-mark" aria-hidden="true"><i class="logo-ping"></i></span>
+            <span>SAYRA</span>
+          </div>
+          <p>سامانه هوشمند پایش و مخابره دریایی</p>
+        </div>
+
+        <div>
+          <h4>پشتیبانی</h4>
+          <p>پاسخگویی روزهای کاری ۹ تا ۱۸</p>
+          <a href="mailto:amirshahidi.3500@gmail.com">amirshahidi.3500@gmail.com</a>
+        </div>
+
+        <div>
+          <h4>شماره تماس</h4>
+          <a href="tel:09135383485" dir="ltr" style="text-align:right">0913 538 3485</a>
+          <a href="tel:09104516195" dir="ltr" style="text-align:right">0910 451 6195</a>
+          <a href="tel:09945963310" dir="ltr" style="text-align:right">0994 596 3310</a>
+        </div>
+
+        <div>
+          <h4>آدرس</h4>
+          <p>یزد، بلوار دانشگاه، دانشگاه یزد</p>
+          <a href="https://github.com/amirshahidi3500" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <div>
+          <h4>دسترسی سریع</h4>
+          <a href="#app">دانلود برنامه (Android / iOS / Win)</a>
+          <a href="https://amirshahidi3500.github.io/rayka-dashboard/" target="_blank" rel="noopener">نسخه آیفون (rayka-dashboard)</a>
+          <a href="https://amirshahidi3500.github.io/sayra-windows-pwa/" target="_blank" rel="noopener">نسخه ویندوز (sayra-windows-pwa)</a>
+          <a href="#buy">خرید بویه</a>
+          <a href="#specs">مشخصات</a>
+        </div>
+      </div>
+
+      <div class="ft-copy">© 2026 SAYRA. همه حقوق محفوظ است.</div>
+    </div>
+  </footer>
+
+  <!-- ================= MULTI-PLATFORM INSTALL MODAL (#pw) ================= -->
+  <div id="pw" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="gl mb">
+      <button type="button" class="mb-x" id="pwx" aria-label="بستن">✕</button>
+      <h3 id="pwTitle" style="font-size:20px;font-weight:900">راهنمای نصب سامانه‌های سایرا</h3>
+      <div class="pw-tabs" id="pwTabs">
+        <button type="button" class="on" data-t="ios">آیفون (Safari PWA)</button>
+        <button type="button" data-t="win">ویندوز و لپ‌تاپ (PWA)</button>
+        <button type="button" data-t="and">اندروید (APK)</button>
+      </div>
+      <div class="pw-steps" id="st"></div>
+      <a class="btn btn-pri" id="pwCta" href="https://amirshahidi3500.github.io/rayka-dashboard/" target="_blank" rel="noopener" style="margin-top:20px">ورود به برنامه ←</a>
+    </div>
+  </div>
+
+  <script src="assets/site.js?v=2.0"></script>
+</body>
+</html>
